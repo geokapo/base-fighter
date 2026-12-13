@@ -57,3 +57,7 @@ cd base-fighter
 ---
 
 Built by [@tzogirl](https://x.com/tzogirl) · Powered by Base
+
+## License
+
+This project is released under the [MIT License](LICENSE).
