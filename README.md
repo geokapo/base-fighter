@@ -1,63 +1,66 @@
-# ⚔️ BASE FIGHTER
+# Base Fighter
 
-A retro pixel art fighting game built on Base. Single player vs AI, fully browser-based — no installs, no libraries, just one HTML file.
+A browser fighting game on Base.
 
-![Base Fighter Screenshot](screenshot.png)
+![Base Fighter](screenshot.png)
 
-## 🎮 Play
+Play it at [base-fighter.vercel.app](https://base-fighter.vercel.app).
 
-**[▶ Live Demo](https://base-fighter.vercel.app)**
+## What it is
 
-## 🛡️ Security & GitHub Alerts
-If you upload this to GitHub, you will likely get a "Secret Leak" alert. **This is normal for Firebase.**
-- **The Fix**: Go to [Google Cloud Credentials](https://console.cloud.google.com/apis/credentials), edit your API key, and add a **Website Restriction** for your domain (e.g., `your-app.vercel.app/*` or `yourname.github.io/*`). This ensures the key only works on your site and prevents others from usage.
+Base Fighter is a single-player fighting game that runs in the browser. You fight a computer opponent in a pixel-art arena. Each round ends when one fighter's health reaches zero. The first to win two rounds wins the match.
 
-## Controls
+You can play without an account. Signing in with a browser wallet stores wins on a public leaderboard. Recording those wins on the Base chain is optional and costs gas.
 
-| Action | Key |
-|--------|-----|
-| Move Left | ← |
-| Move Right | → |
-| Jump | ↑ or Space |
-| Punch | A |
-| Kick | S |
-| Block | D |
+## How to play
 
-Mobile touch buttons included.
+Press **Fight** to start a round.
 
-## Features
+| Action | Keyboard | On-screen button |
+|--------|----------|------------------|
+| Move left | ← | ◀ |
+| Move right | → | ▶ |
+| Jump | ↑, W, or Space | ▲ |
+| Punch | A | Punch |
+| Kick | S | Kick |
+| Block | D | Block |
 
-- **Global Leaderboard**: Cross-session rankings powered by Firebase.
-- **Blockchain Sync**: Record your wins permanently on the Base Chain.
-- Pixel art characters & arena
-- Player vs AI with adaptive difficulty
-- Health bars + round system + score tracker
-- Zero dependencies — single `index.html`
+Punch or kick while in the air for a stronger jumping attack. Block stops an incoming hit.
 
-## Built With
+Easy, Medium, and Hard change how quickly and how aggressively the computer fights. Switch difficulty with the buttons above the arena.
 
-- HTML5 Canvas & Vanilla JavaScript
-- Firebase (Leaderboard)
-- Ethers.js (Base Chain)
-- Deployed on [Vercel](https://vercel.com)
+After a match, press **Fight** again for a rematch. **Rankings** opens the leaderboard. **Sign in to rank** connects a wallet so wins are saved. **Record your wins on Base chain** sends an optional transaction on Base (chain id 8453).
 
-## 🔵 Base Integration
+## Tech stack
 
-This app is registered as a BaseApp on Base.  
-Builder Code tracks engagement and qualifies for [Base Builder Rewards](https://base.dev).
+- The game is [`index.html`](index.html): HTML5 Canvas and plain JavaScript.
+- The Firebase JavaScript SDK, loaded from Google's CDN, stores the leaderboard in Firestore.
+- A browser wallet (`window.ethereum`, for example MetaMask) handles optional sign-in and Base transactions.
+- The site is hosted on [Vercel](https://vercel.com).
 
-## Run Locally
+Optional on-chain records go to [`0xF3D403B94C4fee3957d331E49b83631227A1706C`](https://basescan.org/address/0xF3D403B94C4fee3957d331E49b83631227A1706C). The page also sets a Base app id.
+
+## Run locally
 
 ```bash
-git clone https://github.com/georgiakapodistria/base-fighter
+git clone https://github.com/geokapo/base-fighter.git
 cd base-fighter
-# open index.html in your browser
 ```
 
----
+Open `index.html` in a browser.
 
-Built by [@tzogirl](https://x.com/tzogirl) · Powered by Base
+The fight runs from that file. The leaderboard and Base calls need a network connection. Wallet features need a browser wallet on Base.
+
+### Firebase API key
+
+`index.html` includes a Firebase web API key. GitHub secret scanning may flag it. That key is meant for a browser app. Restrict it to your site under [Google Cloud credentials](https://console.cloud.google.com/apis/credentials) (an HTTP referrer restriction such as `https://base-fighter.vercel.app/*`) so other sites cannot use it.
+
+## Contributing
+
+Open an issue or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 This project is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 geokapo ([@tzogirl](https://x.com/tzogirl)).
